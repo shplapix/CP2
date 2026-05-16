@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- SPLIT HERO SECTION -->
+<section class="hero-split">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Здобудь преміальну освіту для <span>успішного майбутнього</span></h1>
+            <p>Запрошуємо до Національного Університету — осередку інновацій, де кожен студент розкриває свій максимальний потенціал під керівництвом найкращих експертів.</p>
+            <div class="hero-actions">
+                <a href="{% url 'core:about' %}" class="btn">Дізнатися більше</a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-secondary">Кабінет студента</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image-wrapper">
+                <!-- Using a high-quality academic/modern architecture placeholder -->
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="University Campus">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS BANNER -->
+<section class="stats-banner">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h2>60+</h2>
+                <p>Років досвіду</p>
+            </div>
+            <div class="stat-item">
+                <h2>15k+</h2>
+                <p>Успішних випускників</p>
+            </div>
+            <div class="stat-item">
+                <h2>98%</h2>
+                <p>Працевлаштування</p>
+            </div>
+            <div class="stat-item">
+                <h2>120</h2>
+                <p>Наукових лабораторій</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="container" style="padding-top: 40px; padding-bottom: 80px;">
+    <h2 class="section-title">Чому обирають нас?</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+            </div>
+            <h3>Сучасні знання</h3>
+            <p>Навчальні програми регулярно оновлюються спільно з лідерами ІТ та бізнес-індустрії.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c1.96-1.66 3.49-2.93 5.33-3.56l-1.38 3.56zm4.96 11.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+            </div>
+            <h3>Міжнародні програми</h3>
+            <p>Можливість стажування за кордоном та отримання подвійного диплому європейського зразка.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <h3>Експертна спільнота</h3>
+            <p>Викладачі — це практики з реальним досвідом та визнані науковці міжнародного рівня.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MAGAZINE STYLE NEWS -->
+<section class="container" style="padding-bottom: 80px;">
+    <h2 class="section-title">Головні події</h2>
+    
+    {% if news_list %}
+        <div class="magazine-layout">
+            <!-- Left Side: Large Featured News -->
+            <div class="news-main">
+                {% with featured=news_list.0 %}
+                <div class="news-card-large">
+                    {% if featured.image %}
+                        <img src="{{ featured.image.url }}" alt="{{ featured.title }}" class="card-image">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop" alt="News Image" class="card-image">
+                    {% endif %}
+                    <div class="news-card-content">
+                        <div class="news-date">{{ featured.created_at|date:"d E Y" }}</div>
+                        <h2>{{ featured.title }}</h2>
+                        <p style="margin-bottom: 24px; color: var(--text-muted);">{{ featured.content|truncatewords:30 }}</p>
+                        <a href="{% url 'news:detail' featured.pk %}" class="btn" style="align-self: flex-start; margin-top: auto;">Читати статтю</a>
+                    </div>
+                </div>
+                {% endwith %}
+            </div>
+            
+            <!-- Right Side: Recent News List -->
+            <div class="news-side">
+                {% for item in news_list|slice:"1:4" %}
+                <a href="{% url 'news:detail' item.pk %}" class="news-card-small">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" alt="{{ item.title }}" class="card-image">
+                    {% else %}
+                        <!-- Deterministic placeholder logic purely using Unsplash random topics based on index for variety -->
+                        <img src="https://source.unsplash.com/random/400x300/?university,library&sig={{ forloop.counter }}" alt="News Thumbnail" class="card-image">
+                    {% endif %}
+                    <div class="news-card-content">
+                        <div class="news-date" style="font-size: 0.75rem;">{{ item.created_at|date:"d E Y" }}</div>
+                        <h3 style="color: var(--text-main);">{{ item.title }}</h3>
+                    </div>
+                </a>
+                {% endfor %}
+                
+                {% if news_list|length > 4 %}
+                <a href="{% url 'news:list' %}" class="btn btn-secondary" style="margin-top: 10px;">Більше новин &rarr;</a>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 40px; background: white; border-radius: 12px; border: 1px dashed var(--border-color);">
+            <p style="color: var(--text-muted);">Наразі немає новин.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

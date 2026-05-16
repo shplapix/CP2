@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} — Університет{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" style="margin-bottom:24px;font-size:.9rem;color:#64748b;">
+    <a href="{% url 'core:home' %}">Головна</a> &rsaquo;
+    {% if section == 'schedule' %}
+      <a href="{% url 'academics:course_list' %}">Розклад</a>
+    {% else %}
+      <a href="{% url 'academics:scholarship_list' %}">Стипендії</a>
+    {% endif %}
+    &rsaquo; <span>{{ course_year }} курс</span>
+  </nav>
+
+  <h1 style="margin-bottom:10px;">{{ title }}</h1>
+  <p style="color:#64748b;margin-bottom:32px;">Оберіть групу:</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;">
+    {% for group in groups %}
+      <a href="
+        {% if section == 'schedule' %}
+          {% url 'academics:group_schedule' group.pk %}
+        {% else %}
+          {% url 'academics:scholarship_group' group.pk %}
+        {% endif %}"
+         class="card" style="text-decoration:none;padding:28px 24px;">
+        <div style="font-size:2rem;margin-bottom:10px;">📚</div>
+        <h2 style="margin:0 0 6px;font-size:1.3rem;">{{ group.name }}</h2>
+        <p style="color:#64748b;margin:0;font-size:.95rem;">{{ group.specialty }}</p>
+      </a>
+    {% empty %}
+      <p style="color:#64748b;">Групи для цього курсу ще не додані.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Викладачі - Ліцей "Академ"{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Наші Викладачі</h2>
+    <div class="card-grid">
+        {% for teacher in teachers %}
+        <div class="card">
+            {% if teacher.photo %}
+            <img src="{{ teacher.photo.url }}" alt="{{ teacher.user.get_full_name }}" class="card-image" style="height: 250px; object-fit: cover;">
+            {% else %}
+            <img src="{% static 'images/avatar_silhouette.svg' %}" alt="Avatar" class="card-image" style="height: 250px; object-fit: cover; border-radius: var(--radius); margin-bottom: 15px; background: #cccccc; border: 1px solid var(--border-color);">
+            {% endif %}
+            <h3>{{ teacher.user.get_full_name }}</h3>
+            <p style="color: var(--primary-color); font-weight: 600;">{{ teacher.position }}</p>
+            <p>{{ teacher.bio|truncatewords:20 }}</p>
+        </div>
+        {% empty %}
+        <p>Інформація про викладачів ще не додана.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

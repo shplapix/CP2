@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} — Університет{% endblock %}
+{% block content %}
+<section style="padding: 40px 0;">
+  <div class="container" style="max-width: 1000px;">
+    <nav class="breadcrumb" style="margin-bottom: 32px; font-size: 0.95rem; color: var(--text-muted); font-weight: 500;">
+      <a href="{% url 'core:home' %}" style="color: var(--text-main);">Головна</a> <span style="margin: 0 8px;">&rsaquo;</span>
+      <span style="color: var(--primary-color);">
+      {% if section == 'schedule' %}
+        Розклад уроків
+      {% else %}
+        Стипендіальні списки
+      {% endif %}
+      </span>
+    </nav>
+
+    <div style="text-align: center; margin-bottom: 48px;">
+      <h1 class="section-title" style="margin-bottom: 16px;">{{ title }}</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem;">Оберіть курс для перегляду.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
+      {% for course in courses %}
+        <a href="
+          {% if section == 'schedule' %}
+            {% url 'academics:course_groups' course %}
+          {% else %}
+            {% url 'academics:scholarship_course_groups' course %}
+          {% endif %}"
+           class="card" style="text-align: center; padding: 48px 32px; text-decoration: none;">
+          <div style="font-size: 3.5rem; margin-bottom: 16px;">🎓</div>
+          <h2 style="margin: 0; font-size: 1.8rem; color: var(--text-main);">{{ course }} курс</h2>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

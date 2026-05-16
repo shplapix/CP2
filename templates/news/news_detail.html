@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ news.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="background: white; padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow-sm); max-width: 800px; margin: 0 auto;">
+        <h2>{{ news.title }}</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Опубліковано: {{ news.created_at|date:"d.m.Y H:i" }}</p>
+        
+        {% if news.image %}
+            <img src="{{ news.image.url }}" alt="{{ news.title }}" style="width: 100%; border-radius: var(--radius); margin-bottom: 20px;">
+        {% endif %}
+        
+        <div style="line-height: 1.8;">
+            {{ news.content|linebreaks }}
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="{% url 'news:list' %}" class="btn btn-secondary">&larr; Назад до новин</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

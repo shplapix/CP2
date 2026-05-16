@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Кабінет вчителя{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Кабінет вчителя: {{ user.get_full_name }}</h2>
+
+    <div style="background: white; padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-top: 20px;">
+        <h3>Мій розклад викладання</h3>
+        {% if schedule %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>День</th>
+                    <th>Урок</th>
+                    <th>Клас</th>
+                    <th>Предмет</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in schedule %}
+                <tr>
+                    <td>{{ item.get_day_display }}</td>
+                    <td>{{ item.lesson_number }}</td>
+                    <td><strong>{{ item.class_group.name }}</strong></td>
+                    <td>{{ item.subject.name }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Ви наразі не маєте занять у розкладі.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

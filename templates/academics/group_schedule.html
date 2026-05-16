@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} — Університет{% endblock %}
+{% block content %}
+<section style="padding: 40px 0;">
+  <div class="container" style="max-width: 1000px;">
+    <nav class="breadcrumb" style="margin-bottom: 32px; font-size: 0.95rem; color: var(--text-muted); font-weight: 500;">
+      <a href="{% url 'core:home' %}" style="color: var(--text-main);">Головна</a> <span style="margin: 0 8px;">&rsaquo;</span>
+      <a href="{% url 'academics:course_list' %}" style="color: var(--text-main);">Розклад</a> <span style="margin: 0 8px;">&rsaquo;</span>
+      <a href="{% url 'academics:course_groups' group.course_year %}" style="color: var(--text-main);">{{ group.course_year }} курс</a> <span style="margin: 0 8px;">&rsaquo;</span>
+      <span style="color: var(--primary-color);">{{ group.name }}</span>
+    </nav>
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; margin-bottom: 40px; background: var(--surface-color); padding: 32px; border-radius: var(--radius); box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
+      <div>
+        <h1 style="margin-bottom: 8px; font-size: 2.5rem;">Розклад груп — <span style="color: var(--primary-color);">{{ group.name }}</span></h1>
+        <p style="color: var(--text-muted); font-size: 1.1rem; margin: 0;">{{ group.specialty }} &bull; {{ group.course_year }} курс</p>
+      </div>
+      {% if group.homeroom_teacher %}
+        <div style="background: var(--primary-light); border: 1px solid var(--primary-transparent); border-radius: 12px; padding: 16px 24px; display: flex; flex-direction: column; align-items: flex-end;">
+          <span style="font-size: 0.85rem; color: var(--primary-hover); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 4px;">Куратор</span>
+          <strong style="color: var(--primary-hover); font-size: 1.1rem;">{{ group.homeroom_teacher.get_full_name }}</strong>
+        </div>
+      {% endif %}
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 40px;">
+      {% for day_data in schedule_by_day %}
+        <div class="card" style="padding: 0; border: 1px solid var(--border-color); box-shadow: var(--shadow-md); border-radius: 16px; overflow: hidden;">
+          <div style="background-color: #f9fafb; padding: 20px 24px; border-bottom: 1px solid var(--border-color);">
+            <h2 style="font-size: 1.4rem; margin: 0; color: var(--text-main); display: flex; align-items: center; gap: 12px;">
+              <span style="width: 8px; height: 24px; background-color: var(--primary-color); border-radius: 4px; display: inline-block;"></span>
+              {{ day_data.day_name }}
+            </h2>
+          </div>
+          
+          {% if day_data.lessons %}
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                  <tr style="background-color: var(--surface-color);">
+                    <th style="width: 80px; padding: 16px 24px; text-align: left; font-weight: 600; color: var(--text-muted); border-bottom: 2px solid var(--border-color); text-transform: uppercase; font-size: 0.85rem;">Пара</th>
+                    <th style="padding: 16px 24px; text-align: left; font-weight: 600; color: var(--text-muted); border-bottom: 2px solid var(--border-color); text-transform: uppercase; font-size: 0.85rem;">Дисципліна</th>
+                    <th style="padding: 16px 24px; text-align: left; font-weight: 600; color: var(--text-muted); border-bottom: 2px solid var(--border-color); text-transform: uppercase; font-size: 0.85rem;">Викладач</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for lesson in day_data.lessons %}
+                    <tr style="background-color: var(--surface-color); transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='var(--primary-light)';" onmouseout="this.style.backgroundColor='var(--surface-color)';">
+                      <td style="padding: 16px 24px; border-bottom: 1px solid var(--border-color); font-weight: 700; color: var(--primary-color);">{{ lesson.lesson_number }}</td>
+                      <td style="padding: 16px 24px; border-bottom: 1px solid var(--border-color); font-weight: 500;">{{ lesson.subject.name }}</td>
+                      <td style="padding: 16px 24px; border-bottom: 1px solid var(--border-color);">
+                        {% if lesson.teacher.teacher_profile %}
+                          <a href="{% url 'core:teacher_detail' lesson.teacher.teacher_profile.pk %}" style="font-weight: 500;">
+                            {{ lesson.teacher.get_full_name }}
+                          </a>
+                        {% else %}
+                          <span style="color: var(--text-muted); font-weight: 500;">{{ lesson.teacher.get_full_name }}</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div style="padding: 32px; text-align: center; color: var(--text-muted); font-style: italic; background-color: var(--surface-color);">
+              <svg width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin: 0 auto 16px; opacity: 0.3;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              В цей день пар немає — відпочиваємо!
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

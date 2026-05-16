@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ page.title }} — Національний Університет{% endblock %}
+{% block content %}
+<div class="container" style="max-width:860px;">
+  <nav class="breadcrumb" style="margin-bottom:24px;font-size:.9rem;color:#64748b;">
+    <a href="{% url 'core:home' %}">Головна</a> &rsaquo; <span>Абітурієнтам</span> &rsaquo; {{ page.title }}
+  </nav>
+
+  <article class="card" style="padding:40px;">
+    <h1 style="font-size:2rem;margin-bottom:24px;">{{ page.title }}</h1>
+    <div class="page-content" style="line-height:1.9;font-size:1.05rem;color:#334155;">
+      {{ page.content|linebreaks }}
+    </div>
+  </article>
+
+  <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;">
+    {% for p in applicant_pages %}
+      {% if p.slug != page.slug %}
+        <a href="{% url 'core:applicant_page' p.slug %}" class="btn btn-secondary">{{ p.title }}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

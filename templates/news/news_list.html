@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Новини школи{% endblock %}
+
+{% block content %}
+<section style="padding: 40px 0;">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 class="section-title" style="margin-bottom: 10px;">Новини школи</h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Будьте в курсі останніх подій, анонсів та досягнень нашого університету.</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+            {% for item in news_list %}
+            <a href="{% url 'news:detail' item.pk %}" class="card" style="display: flex; flex-direction: column; text-decoration: none; color: inherit; padding: 0; overflow: hidden; height: 100%;">
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}" style="width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid var(--border-color);">
+                {% else %}
+                    <img src="https://source.unsplash.com/random/400x300/?university,news&sig={{ forloop.counter }}" alt="News" style="width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid var(--border-color);">
+                {% endif %}
+                <div style="padding: 24px; display: flex; flex-direction: column; flex: 1;">
+                    <h3 style="margin-bottom: 8px; font-size: 1.3rem; line-height: 1.3;">{{ item.title }}</h3>
+                    <p style="color: var(--primary-color); font-size: 0.85rem; margin-bottom: 15px; font-weight: 600; text-transform: uppercase;">{{ item.created_at|date:"d.m.Y H:i" }}</p>
+                    <p style="color: var(--text-muted); margin-bottom: 0;">{{ item.content|truncatewords:20 }}</p>
+                </div>
+            </a>
+            {% empty %}
+            <div style="grid-column: span 3; text-align: center; padding: 40px; background: white; border-radius: 12px; border: 1px dashed var(--border-color);">
+                <p style="color: var(--text-muted);">Наразі немає новин.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
